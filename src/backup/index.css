@@ -1,0 +1,20 @@
+:root {
+  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  display: block; /* Garante que os slides funcionem */
+  min-width: 320px;
+  min-height: 100vh;
+  background-color: #F7F5F0; /* Cor de fundo igual à variavel do CSS */
+}
+
+/* Remove scrollbar padrão para visual mais limpo */
+::-webkit-scrollbar {
+  width: 0px;
+  background: transparent;
+}

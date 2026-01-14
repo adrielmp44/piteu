@@ -1,0 +1,353 @@
+/* --- APP.CSS - TEMA: MODERNO, CULTURAL & TÉCNICO --- */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@300;500;700&display=swap');
+
+:root {
+  /* --- PALETA NORDESTE MODERNO --- */
+  
+  /* Fundo: Um tom "Papel" ou "Areia Quente", mais acolhedor que o branco */
+  --bg-color: #F7F5F0; 
+  
+  /* Cartões: Branco puro para contraste limpo */
+  --card-bg: #FFFFFF;
+  
+  /* Texto: "Café Preto" - Suave para leitura */
+  --text-primary: #1F1B18;
+  --text-secondary: #635850;
+  
+  /* CORES DE ACENTO (Funcionais e Estéticas) */
+  --color-terra: #C66B3D;    /* Terracota: Usado para Destaques e Custos */
+  --color-verde: #4A7C59;    /* Mandacaru: Usado para Lucro e Sucesso */
+  --color-azul:  #264653;    /* Petróleo: Usado para Dados e Títulos Sérios */
+  --color-gold:  #E9C46A;    /* Caju: Usado para Detalhes/Estrelas */
+  
+  /* Border sutil */
+  --border-color: rgba(0,0,0,0.06);
+
+  /* Fontes */
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-body: 'Inter', sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  overflow: hidden; /* Scroll controlado pelo container */
+}
+
+/* --- CONTAINER DE SLIDES (SCROLL SNAP) --- */
+.presentation-container {
+  height: 100vh;
+  width: 100vw;
+  overflow-y: scroll;
+  scroll-snap-type: y mandatory;
+  scroll-behavior: smooth;
+}
+
+.slide {
+  height: 100vh;
+  width: 100%;
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 1.5rem;
+  position: relative;
+}
+
+/* --- TIPOGRAFIA --- */
+h1 {
+  font-family: var(--font-display);
+  font-size: 5.5rem;
+  font-weight: 300;
+  line-height: 0.9;
+  letter-spacing: -3px;
+  color: var(--text-primary);
+  margin-bottom: 1.5rem;
+}
+
+h2 {
+  font-family: var(--font-display);
+  font-size: 2.8rem;
+  font-weight: 700;
+  letter-spacing: -1.5px;
+  margin-bottom: 0.5rem;
+  color: var(--color-azul);
+}
+
+p.subtitle {
+  font-size: 1.1rem;
+  color: var(--text-secondary);
+  max-width: 600px;
+  text-align: center;
+  line-height: 1.6;
+}
+
+.badge {
+  background-color: #EAE6DF;
+  color: var(--text-primary);
+  padding: 6px 14px;
+  border-radius: 50px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin-bottom: 1.5rem;
+  display: inline-block;
+  border: 1px solid rgba(0,0,0,0.05);
+}
+
+/* --- GRIDS (LAYOUT BENTO) --- */
+.grid-bento {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 1.5rem;
+  width: 100%;
+  max-width: 1000px;
+  margin-top: 2rem;
+}
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  width: 100%;
+  max-width: 1200px;
+  margin-top: 2rem;
+}
+
+/* --- CARDS --- */
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 20px;
+  padding: 2rem;
+  box-shadow: 0 10px 40px -10px rgba(99, 88, 80, 0.08);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  transition: transform 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(198, 107, 61, 0.2);
+}
+
+/* --- ELEMENTOS DE DADOS --- */
+.big-number {
+  font-family: var(--font-display);
+  font-size: 4rem;
+  font-weight: 700;
+  color: var(--color-terra);
+  line-height: 1;
+  margin: 0.5rem 0 1rem 0;
+}
+
+.big-number small {
+  font-size: 1.2rem;
+  color: var(--text-secondary);
+  font-weight: 400;
+}
+
+/* Tabela Visual */
+.table-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px dashed #E0E0E0;
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+}
+
+.table-row strong { color: var(--text-primary); }
+
+.highlight-row {
+  background-color: rgba(74, 124, 89, 0.08); /* Verde muito suave */
+  border-radius: 12px;
+  padding: 12px 16px;
+  border-bottom: none;
+  margin-top: 5px;
+  border: 1px solid rgba(74, 124, 89, 0.2);
+}
+
+.highlight-tag {
+  background: var(--color-verde);
+  color: white;
+  font-size: 0.65rem;
+  padding: 2px 6px;
+  border-radius: 4px;
+  margin-left: 8px;
+  text-transform: uppercase;
+  font-weight: bold;
+}
+
+/* --- ESTILOS ESPECÍFICOS DE PRODUTO (SLIDE 3) --- */
+.product-header {
+  border-bottom: 2px solid #F0F0F0;
+  padding-bottom: 1rem;
+  margin-bottom: 1rem;
+}
+
+.product-name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.4rem;
+  color: var(--color-azul);
+}
+
+.price-container {
+  background: #F8F9FA;
+  border-radius: 12px;
+  padding: 1rem;
+  margin-top: auto;
+}
+
+/* Utilitários de Texto Colorido */
+.txt-terra { color: var(--color-terra); }
+.txt-verde { color: var(--color-verde); }
+.txt-azul  { color: var(--color-azul); }
+
+/* --- RESPONSIVIDADE --- */
+@media (max-width: 900px) {
+  h1 { font-size: 3.5rem; }
+  h2 { font-size: 2.2rem; }
+  .grid-bento, .products-grid { grid-template-columns: 1fr; }
+  .slide { height: auto; padding: 4rem 1.5rem; }
+}
+
+/* Classes Auxiliares para o Dashboard */
+.stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+.label-mini {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  color: #888;
+  text-transform: uppercase;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.stat-value {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.card-label {
+  font-weight: 600; 
+  text-transform: uppercase; 
+  font-size: 0.8rem; 
+  letter-spacing: 1px;
+}
+
+/* --- NOVAS CLASSES (UPDATE) --- */
+
+/* Estilos para Lista de Preços (Slide 2) */
+.pricing-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  width: 100%;
+}
+
+.price-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+  background: #F8F9FA;
+  border-radius: 8px;
+  border-left: 4px solid var(--color-terra);
+}
+
+.model-name {
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.price-tag {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: var(--text-primary);
+}
+
+/* Estilos para o Slide Comparativo Escuro (Slide 6) */
+.comparison-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 0;
+  border-bottom: 1px solid #444;
+}
+
+.comp-label {
+  color: #ccc;
+  font-size: 1.1rem;
+}
+
+.comp-value {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+/* Utilitários de Gráfico */
+.card-header-title {
+  font-size: 1rem;
+  color: #888;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 0.5rem;
+}
+
+.margin-bar-container {
+  margin-top: 2rem;
+  padding: 1rem;
+  background: #fcfcfc;
+  border-radius: 8px;
+  border: 1px solid #eee;
+}
+
+.progress-bg {
+  height: 8px;
+  width: 100%;
+  background: #eee;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 4px;
+}
+
+/* Listas de Features (Slides de Coleção) */
+.feature-list {
+  list-style: none;
+  margin-top: 1rem;
+  line-height: 1.8;
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+}
+
+/* Responsividade Ajustada */
+@media (max-width: 900px) {
+  .pricing-list { margin-bottom: 2rem; }
+  .comparison-row { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+}

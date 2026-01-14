@@ -1,0 +1,191 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@300;500;700&display=swap');
+
+:root {
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-body: 'Inter', sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background-color: #F7F5F0;
+  color: #1F1B18;
+  font-family: var(--font-body);
+  overflow: hidden; 
+}
+
+.presentation-container {
+  height: 100vh;
+  width: 100vw;
+  overflow-y: scroll;
+  scroll-snap-type: y mandatory;
+  scroll-behavior: smooth;
+}
+
+.slide {
+  height: 100vh;
+  width: 100%;
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 1.5rem;
+  position: relative;
+}
+
+h1 { font-family: var(--font-display); font-size: 4rem; line-height: 1; margin-bottom: 1rem; }
+h2 { font-family: var(--font-display); font-size: 2.5rem; margin-bottom: 0.5rem; }
+.subtitle { font-size: 1.1rem; color: #666; text-align: center; }
+
+.badge {
+  background: #EAE6DF;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  display: inline-block;
+  margin-bottom: 1rem;
+}
+
+.section-header { text-align: center; margin-bottom: 2rem; }
+
+/* --- GRIDS & CARDS --- */
+.grid-bento {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  width: 100%;
+  max-width: 1000px;
+}
+
+.card {
+  background: #fff;
+  border-radius: 20px;
+  padding: 2rem;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+  display: flex;
+  flex-direction: column;
+}
+
+/* --- ELEMENTOS GRÁFICOS --- */
+.kpi-box {
+  padding: 1rem;
+  background: #F9FAFB;
+  border-radius: 12px;
+  margin-bottom: 10px;
+}
+
+.kpi-label { font-size: 0.85rem; color: #666; text-transform: uppercase; }
+.kpi-value { font-size: 1.5rem; font-weight: 700; font-family: var(--font-display); margin-top: 5px; }
+
+.mini-stat { font-size: 0.9rem; color: #888; margin-top: 0.5rem; }
+
+.big-number { font-size: 3.5rem; font-weight: 700; font-family: var(--font-display); }
+
+/* --- BARRAS DE COMPARAÇÃO (PLANNING) --- */
+.bar-comp { display: flex; flex-direction: column; gap: 1rem; margin-top: 1rem; }
+.bar-row span { font-size: 0.9rem; margin-bottom: 4px; display: block; }
+.bar-fill { height: 36px; border-radius: 8px; }
+
+.price-row { display: flex; gap: 1rem; margin-top: 1rem; }
+.price-tag-box { 
+  flex: 1; padding: 1rem; background: #f4f4f4; border-radius: 12px; text-align: center; 
+}
+.price-tag-box.active { background: #fff; border: 2px solid #264653; }
+
+/* --- LISTAS DE VENDAS INTERNAS --- */
+.days-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.5fr;
+  gap: 1.5rem;
+  width: 100%;
+  margin-top: 2rem;
+}
+
+.day-list-card {
+  background: #fff;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+  height: 100%;
+  border: 1px solid #eee;
+}
+
+.day-header {
+  padding: 1rem;
+  color: #fff; /* ou escuro dependendo da cor de fundo passada inline */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.day-total-badge {
+  background: rgba(0,0,0,0.2);
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 0.8rem;
+}
+
+.day-items {
+  list-style: none;
+  padding: 1rem;
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.day-items li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  font-size: 0.9rem;
+  color: #555;
+  border-bottom: 1px dashed #eee;
+  padding-bottom: 8px;
+}
+
+.day-items li.highlight-item {
+  color: #000;
+  font-weight: 600;
+}
+
+.qtd-circle {
+  width: 24px; height: 24px;
+  border: 2px solid #ccc;
+  border-radius: 50%;
+  display: flex; justify-content: center; align-items: center;
+  font-weight: bold; font-size: 0.75rem;
+}
+
+/* --- RANKING (HALL DA FAMA) --- */
+.ranking-container {
+  background: #333;
+  padding: 2rem;
+  border-radius: 20px;
+  width: 100%;
+}
+
+.ranking-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.rank-num { width: 30px; font-weight: bold; color: #666; }
+.rank-name { flex: 1; color: #fff; }
+.rank-bar-bg { height: 6px; background: #444; border-radius: 3px; margin-top: 6px; width: 100%; }
+.rank-bar-fill { height: 100%; border-radius: 3px; }
+.rank-val { font-weight: bold; color: #fff; width: 30px; text-align: right; }
+
+.full-chart-card { height: 450px; }
+.txt-verde { color: #4A7C59; }
+.txt-terra { color: #C66B3D; }
+
+@media (max-width: 900px) {
+  .grid-bento, .days-grid { grid-template-columns: 1fr; }
+  h1 { font-size: 3rem; }
+  .slide { height: auto; padding: 4rem 1.5rem; }
+}
